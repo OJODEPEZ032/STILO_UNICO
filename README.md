@@ -12,10 +12,16 @@ Herramienta web sencilla para ayudar a microempresarios a controlar inventario, 
 
 ## Ejecutar localmente
 
-Abre `index.html` en el navegador o sirve la carpeta con:
+Ejecuta la app con Node.js, sin instalar dependencias:
 
 ```bash
-python3 -m http.server 8000
+npm start
 ```
 
-Luego entra a `http://127.0.0.1:8000/`.
+Luego entra a `http://127.0.0.1:8000/`. Si tu plataforma tiene botón de vista previa, abre el puerto `8000`.
+
+También puedes cambiar el puerto con:
+
+```bash
+PORT=3000 npm start
+```

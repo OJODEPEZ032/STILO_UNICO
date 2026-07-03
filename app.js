@@ -1,6 +1,8 @@
 const STORAGE_KEY = 'stock-facil-data';
 const currency = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
 
+const createId = () => (globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(16).slice(2)}`);
+
 const state = loadState();
 
 const productForm = document.querySelector('#productForm');
@@ -13,7 +15,7 @@ const clearData = document.querySelector('#clearData');
 productForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const formProduct = {
-    id: crypto.randomUUID(),
+    id: createId(),
     name: document.querySelector('#productName').value.trim(),
     category: document.querySelector('#productCategory').value.trim(),
     quantity: Number(document.querySelector('#productQuantity').value),
@@ -70,9 +72,9 @@ function loadState() {
   if (saved) return JSON.parse(saved);
   return {
     products: [
-      { id: crypto.randomUUID(), name: 'Café molido 500 g', category: 'Abarrotes', quantity: 8, minimum: 5, price: 18000 },
-      { id: crypto.randomUUID(), name: 'Jabón artesanal', category: 'Cuidado personal', quantity: 3, minimum: 6, price: 9000 },
-      { id: crypto.randomUUID(), name: 'Bolsa reutilizable', category: 'Accesorios', quantity: 15, minimum: 4, price: 6500 },
+      { id: createId(), name: 'Café molido 500 g', category: 'Abarrotes', quantity: 8, minimum: 5, price: 18000 },
+      { id: createId(), name: 'Jabón artesanal', category: 'Cuidado personal', quantity: 3, minimum: 6, price: 9000 },
+      { id: createId(), name: 'Bolsa reutilizable', category: 'Accesorios', quantity: 15, minimum: 4, price: 6500 },
     ],
     sales: [],
   };
